@@ -3,7 +3,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { 
   Zap, 
   Database, 
@@ -12,7 +11,8 @@ import {
   ArrowRight, 
   CheckCircle2,
   Menu,
-  X
+  X,
+  ChevronDown
 } from "lucide-react";
 import { useState } from "react";
 
@@ -110,31 +110,55 @@ export default function Home() {
         )}
       </header>
 
-      {/* Hero Section */}
-      <section className="pt-32 pb-20 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-4xl">
-            <Badge variant="secondary" className="mb-6 bg-[#2B7FFF]/10 text-[#2B7FFF] hover:bg-[#2B7FFF]/20">
-              Nord-Norges ledende tech-selskap
-            </Badge>
-            <h1 className="text-5xl md:text-6xl font-bold text-[#101828] leading-tight mb-6">
-              Vi utvikler digitale løsninger
-              <span className="text-[#2B7FFF]"> for bedrifter</span>
-            </h1>
-            <p className="text-xl text-[#6B7280] mb-8 max-w-2xl">
-              Vi utvikler skreddersydde programvareløsninger som effektiviserer arbeidsprosesser og fjerner flaskehalser i din bedrift.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="bg-[#2B7FFF] hover:bg-[#1a6fd9] text-white text-lg px-8">
-                Kom i gang
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
-              <Button size="lg" variant="outline" className="text-lg px-8 border-gray-300">
-                Book møte
-              </Button>
-            </div>
+      {/* Hero Section - with background image */}
+      <section className="relative min-h-screen flex items-center justify-center">
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ 
+            backgroundImage: `linear-gradient(rgba(16, 24, 40, 0.75), rgba(16, 24, 40, 0.75)), url('https://images.unsplash.com/photo-1551434678-e076c223a692?w=1920&q=80')`
+          }}
+        />
+
+        <div className="relative z-10 mx-auto max-w-4xl px-6 text-center text-white">
+          <p 
+            className="hero-fade-up text-sm font-medium uppercase tracking-[0.2em] text-white/70 mb-6"
+            style={{ animationDelay: "100ms" }}
+          >
+            Nord-Norges ledende tech-selskap
+          </p>
+          <h1 
+            className="hero-fade-up text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight mb-6"
+            style={{ animationDelay: "250ms" }}
+          >
+            Vi utvikler digitale løsninger
+            <span className="block text-[#2B7FFF]"> for bedrifter</span>
+          </h1>
+          <p 
+            className="hero-fade-up text-lg sm:text-xl leading-relaxed text-white/80 max-w-2xl mx-auto mb-10"
+            style={{ animationDelay: "400ms" }}
+          >
+            Vi utvikler skreddersydde programvareløsninger som effektiviserer arbeidsprosesser og fjerner flaskehalser i din bedrift.
+          </p>
+          <div className="hero-fade-up flex flex-col sm:flex-row gap-4 justify-center" style={{ animationDelay: "550ms" }}>
+            <Button size="lg" className="bg-[#2B7FFF] hover:bg-[#1a6fd9] text-white text-lg px-8 rounded-full">
+              Kom i gang
+              <ArrowRight className="ml-2 w-5 h-5" />
+            </Button>
+            <Button size="lg" variant="outline" className="text-lg px-8 border-white text-white hover:bg-white hover:text-[#101828] rounded-full bg-transparent">
+              Book møte
+            </Button>
           </div>
         </div>
+
+        <a 
+          href="#tjenester"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/60 hover:text-white transition-colors"
+          aria-label="Scroll ned"
+        >
+          <span className="animate-gentle-float inline-block">
+            <ChevronDown className="size-6" />
+          </span>
+        </a>
       </section>
 
       {/* Stats Section */}
@@ -216,10 +240,10 @@ export default function Home() {
             Start reisen mot en mer effektiv arbeidshverdag. La oss diskutere hvordan vi kan skape verdi for din virksomhet.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-[#2B7FFF] hover:bg-[#1a6fd9] text-white text-lg px-8">
+            <Button size="lg" className="bg-[#2B7FFF] hover:bg-[#1a6fd9] text-white text-lg px-8 rounded-full">
               Kom i gang
             </Button>
-            <Button size="lg" variant="outline" className="text-lg px-8 border-white text-white hover:bg-white hover:text-[#101828]">
+            <Button size="lg" variant="outline" className="text-lg px-8 border-white text-white hover:bg-white hover:text-[#101828] rounded-full bg-transparent">
               Book møte
             </Button>
           </div>
